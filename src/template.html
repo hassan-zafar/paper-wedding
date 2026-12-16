@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#9c3326">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c3326'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23d0902f'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e8a73a'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%238f3f17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&amp;family=Great+Vibes&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{assets}}invitation.css">
+<script src="{{assets}}paper.js"></script>
+<script src="{{assets}}sound.js" defer></script>
+<script src="{{assets}}invitation.js" defer></script>
+</head>
+<body>
+<button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<div class="env" id="env" role="dialog" aria-modal="true" aria-label="{{title}}">
+  <div class="env-bg" id="envBg"></div>
+  <div class="env-body" id="envBody" aria-hidden="true">
+    <div class="e-part e-inside"></div>
+    <div class="e-part e-slot" id="eSlot"></div>
+    <div class="e-part e-side l"></div>
+    <div class="e-part e-side r"></div>
+    <div class="e-part e-bottomw"><div class="e-bottom"></div></div>
+    <div class="e-note">{{salutation}}<b dir="auto">{{recipient}}</b><span>{{location}} · {{month}}</span></div>
+    <div class="e-part e-flapw" id="eFlap"><div class="e-flap"></div></div>
+    <div class="seal" id="seal"><span class="ring"></span><div class="sprig"></div><div class="half"><div class="wax"><b>&#9829;</b></div></div><div class="half"><div class="wax"><b>&#9829;</b></div></div></div>
+  </div>
+  <button class="env-open" id="envOpen" type="button"><i aria-hidden="true"></i>Tap the seal to open</button>
+</div>
+
+<section id="open" aria-label="Invitation">
+  <div class="stage">
+    <div class="lay" id="sky"></div>
+    <div class="lay pulse anim" id="tw"></div>
+    <div class="lay" id="cloudB"></div>
+    <div class="lay" id="flies" aria-hidden="true"></div>
+    <div class="lay" id="cloudF"></div>
+    <div class="tcard" id="tcard">
+      <div id="tsway" class="anim">
+        <div class="shadow"><div class="mat pp" data-torn="3" style="--c:var(--mari)">
+          <div class="shadow"><div class="mat pp" data-torn="5" style="--c:var(--rust)">
+            <div class="face pp" data-torn="7" style="--c:var(--cream)">
+              <p class="flourish" aria-hidden="true">✧  ❦  ✧</p>
+              <p class="kick">{{opening}}</p>
+              <h1 class="names">
+                <span dir="auto">{{first}}</span>
+                <span class="amp">&amp;</span>
+                <span dir="auto">{{second}}</span>
+              </h1>
+              {{subtitle}}
+              <p class="kick">{{invitation}}</p>
+              <svg class="knot" viewBox="0 0 260 30" aria-hidden="true"><path d="M0 15h96M164 15h164" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="130" cy="15" r="9" fill="currentColor"/><circle cx="111" cy="15" r="5" fill="#d0902f"/><circle cx="149" cy="15" r="5" fill="#d0902f"/></svg>
+              <div class="dates">{{dates}}</div>
+              <p class="kick">{{location}} · {{year}}</p>
+            </div>
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="lay" id="L4"></div>
+    <div class="lay" id="L3"></div>
+    <div class="lay" id="L2"></div>
+    <div class="lay" id="L1">
+      <p class="crest" id="crest" aria-hidden="true">✧  ❦  ✧</p>
+      <div class="slipwrap shadow" id="slipwrap"><button class="slip pp opener" type="button" data-torn="9"><span>You are invited</span><b>See wedding details</b></button></div>
+    </div>
+    <div class="lamp" aria-hidden="true"></div>
+    <button class="cue opener" type="button"><i class="anim" aria-hidden="true"></i>Scroll for details</button>
+    <div class="shade" id="openShade" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sheet pp date" id="date" aria-labelledby="dateHead">
+  <div class="tear"><i></i></div>
+  <div class="corner tl" data-depth=".5" data-seed="2001" data-at="70" aria-hidden="true"></div>
+  <div class="corner br" data-depth=".9" data-seed="2011" data-at="230" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Mark your calendar</p>
+    <h2 class="title" id="dateHead" tabindex="-1">Save the date</h2>
+    <p class="sub">Scratch the gold foil to reveal it</p>
+    <div class="scard rise" id="card">
+      <div class="sface" data-paper="#f3e7cc" data-seed="12">
+        <p class="top">{{couple}}</p>
+        <div class="window">
+          <div class="reveal">
+            {{dateReveal}}
+          </div>
+          <canvas id="foil" aria-hidden="true"></canvas>
+        </div>
+        <p class="bot">{{labels}}</p>
+      </div>
+    </div>
+    <button class="linkbtn" id="revealBtn" type="button">Reveal without scratching</button>
+    <div class="count rise">
+      <p class="sub" id="cdKick">Counting down to the {{firstEvent}}</p>
+      <div class="tags" id="digits">
+        <div class="tag anim" style="--d:2.1s;--dl:-.3s"><div class="shadow"><div class="tagp pp" data-torn="21"><b id="cdd">0</b><span>days</span></div></div></div>
+        <div class="tag anim" style="--d:2.5s;--dl:-1.4s"><div class="shadow"><div class="tagp pp" data-torn="22"><b id="cdh">00</b><span>hours</span></div></div></div>
+        <div class="tag anim" style="--d:1.9s;--dl:-.9s"><div class="shadow"><div class="tagp pp" data-torn="23"><b id="cdm">00</b><span>minutes</span></div></div></div>
+        <div class="tag anim" style="--d:2.3s;--dl:-1.9s"><div class="shadow"><div class="tagp pp" data-torn="24"><b id="cds">00</b><span>seconds</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey" id="journey" aria-label="The wedding days">
+  <div class="tear"><i></i></div>
+  <div class="jstage" id="jstage">
+    <div class="world" id="world" aria-hidden="true"></div>
+    <div class="plate" id="plate">
+      <div class="pswing anim">
+        <div class="pflip">
+          {{signs}}
+        </div>
+      </div>
+    </div>
+    {{transition}}
+  </div>
+  <div class="jflow">
+    <div id="gapA"></div>
+    {{details}}
+    <div id="gapC"></div>
+    <footer class="sheet pp foot">
+      <div class="tear"><i></i></div>
+      <div class="garland" id="garland" aria-hidden="true"></div>
+      <div class="wrap rise">
+        <p class="sub">{{closing}}</p>
+        <p class="fam">{{couple}}</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/private/
+/dist/
+/.paper-build-*/
+/node_modules/
+.DS_Store
+.env*
+*.csv
+*.local.json
+guests.json
+!examples/guests.json
+*.log

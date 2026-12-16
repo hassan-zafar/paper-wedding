@@ -1,0 +1,14 @@
+{
+  "name": "paper-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A printable-paper inspired animated wedding invitation for static hosting",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "node preview.mjs"
+  }
+}

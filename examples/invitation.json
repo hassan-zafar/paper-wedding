@@ -1,0 +1,30 @@
+{
+  "partners": ["Partner One", "Partner Two"],
+  "location": "Rosewood",
+  "opening": "Together with their families",
+  "subtitle": "",
+  "closing": "With love from both our families",
+  "generalPage": true,
+  "events": [
+    {
+      "scene": "day",
+      "label": "Ceremony",
+      "start": "2030-06-15T11:00:00+01:00",
+      "end": "2030-06-15T14:00:00+01:00",
+      "venue": "The Garden",
+      "address": "South entrance, Rosewood Park",
+      "description": "Join us beneath the trees for our vows and a garden lunch.",
+      "schedule": [["11:00 am", "Welcome"], ["11:30 am", "Ceremony"], ["12:15 pm", "Lunch"]]
+    },
+    {
+      "scene": "night",
+      "label": "Reception",
+      "start": "2030-06-16T18:00:00+01:00",
+      "end": "2030-06-16T22:00:00+01:00",
+      "venue": "The Glasshouse",
+      "address": "West entrance, Rosewood Park",
+      "description": "Come back for dinner, dancing and a little starlight.",
+      "schedule": [["6:00 pm", "Welcome drinks"], ["7:00 pm", "Dinner"], ["8:00 pm", "Dancing"]]
+    }
+  ]
+}

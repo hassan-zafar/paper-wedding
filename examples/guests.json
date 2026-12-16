@@ -1,0 +1,4 @@
+[
+  { "id": "invite-1", "name": "Guest One", "events": ["day", "night"] },
+  { "id": "invite-2", "name": "Guest Two", "events": ["night"] }
+]

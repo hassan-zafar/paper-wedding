@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Paper Wedding | Invitations</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{background:#faf5e9;margin:0;color:#321b17;font:16px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1060px,94%);margin:auto}header{background:#192139;color:#fdf0d5;border-bottom:4px solid #c79448;padding:28px 0}
+small{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#f3cd8e;font-weight:600}
+h1,h2,p{margin:0}h1,h2{font:italic 38px/1.28 Georgia,serif}h1{margin:5px 0 10px}header p{color:#f7ebd7;font-size:14px}
+main{display:grid;grid-template-columns:36% 1fr;gap:28px;padding:26px 0}
+aside,section{min-width:0}section{background:#fffdf7;border:1px solid #e0c8a5;padding:clamp(16px,3vw,34px);align-self:start;box-shadow:0 7px 22px #6632110b;border-radius:12px}
+h2{color:#892d1e;font-size:32px;overflow-wrap:anywhere}
+input,button,a{font:inherit;border-radius:7px;border:1px solid #c5a982;background:#fffdf7;color:inherit;padding:10px 14px;cursor:pointer;min-height:44px}
+input{cursor:text;width:100%}button,a{text-decoration:none;font-size:15px;font-weight:500}a{display:inline-flex;align-items:center}
+select{font:inherit;padding:9px;border-radius:7px;color:#532c20;background:#fffdf7;border:1px solid #c5a982;width:100%;margin-top:8px}nav em{font:12px system-ui;margin-left:auto;opacity:.85;text-align:right}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #be8638;outline-offset:2px}
+button:hover,a:hover{border-color:#712413}button[aria-current=true],.primary{background:#8a2b1b;color:white;border-color:#8a2b1b}
+.whatsapp{background:#205546;color:white;border-color:#205546}
+nav{display:grid;gap:4px;max-height:60vh;overflow:auto;padding:4px}nav button{display:flex;align-items:center;gap:12px;text-align:left;border-color:transparent}
+nav span{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+#count,section small{color:#815a35;font-size:13px}#count{margin:8px 4px}
+#message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62;margin:18px 0;background:#f8f1e3;border-left:3px solid #c79448;padding:18px}
+footer{display:flex;flex-wrap:wrap;gap:8px}#status{color:#275448;font-size:14px;min-height:23px;margin-top:10px}
+@media(max-width:700px){main{grid-template-columns:1fr;gap:12px;padding:14px 0}nav{max-height:156px}h1{font-size:30px}header{padding:16px 0}section{padding:16px}#message{font-size:15px;padding:12px}}
+</style>
+<header><div><small>Private guest list</small><h1>Invitations</h1>
+<p id="instructions"></p></div></header>
+<main>
+<aside><input type="search" id="search" placeholder="Find a guest" aria-label="Find a guest" autocomplete="off">
+<select aria-label="Filter by invitation"><option value="">All invitations</option></select>
+<p id="count" aria-live="polite"></p><nav aria-label="Guests"></nav></aside>
+<section><small></small><h2></h2>
+<p id="message"></p>
+<footer>
+<button class="primary" id="copy">Copy message</button><a class="whatsapp" target="_blank" rel="noreferrer">WhatsApp</a><button id="link">Copy link</button>
+<a id="open" target="_blank" rel="noreferrer">Open invitation ↗</a>
+</footer><p role="status" id="status"></p></section>
+</main>
+<script>
+const data = {{items}};
+const live = data.some(item => item.url);
+document.querySelector('#instructions').textContent = live
+  ? 'Keep this file private. Choose the matching WhatsApp contact before sending.'
+  : 'Local preview only. Set baseUrl and rebuild to enable sharing.';
+for (const el of document.querySelectorAll('#link, #copy, .whatsapp')) el.hidden = !live;
+for (const group of new Set(data.map(item => item.group))) {
+  const count = data.filter(item => item.group === group).length;
+  document.querySelector('select').add(new Option(group + ' (' + count + ')', group));
+}
+const $=q=>document.querySelector(q);
+let current;
+function select(item){
+ current=item;
+ $('section').hidden=!item;
+ if(!item)return;
+ $('h2').textContent=item.name;
+ $('section small').textContent=item.group;
+ $('#message').textContent=item.message;
+ $('#status').textContent='';
+ $('#open').href=live?item.url:item.preview;
+ if(live)$('.whatsapp').href='https://wa.me/?text='+encodeURIComponent(item.message);
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',String(b.dataset.path===item.preview));
+}
+function filter(){
+ const q=$('#search').value.trim().toLowerCase();
+ const group=$('select').value;
+ const rows=data.filter(i=>i.name.toLowerCase().includes(q)&&(!group||group===i.group));
+ $('nav').replaceChildren();
+ $('#count').textContent=rows.length+' of '+data.length+' guests';
+ for(const item of rows){
+  const b=document.createElement('button'), n=document.createElement('span');
+  n.textContent=String(data.indexOf(item)+1).padStart(2,'0');
+  b.dataset.path=item.preview;b.append(n,item.name);
+  const tag=document.createElement('em');tag.textContent=item.group;b.append(tag);
+  b.onclick=()=>select(item);$('nav').append(b);
+ }
+ select(rows.includes(current)?current:rows[0]);
+}
+async function copy(key){
+ const item=current;
+ try{await navigator.clipboard.writeText(item[key]);}
+ catch{
+  const t=document.createElement('textarea');t.value=item[key];$('#status').replaceChildren(t);t.select();
+  if(!document.execCommand('copy')){$('#status').prepend('Select and copy this text manually. ');return;}
+ }
+ if(item===current)$('#status').textContent=(key==='url'?'Link':'Message')+' copied for '+item.name+'.';
+}
+if(live){$('#copy').onclick=()=>copy('message');$('#link').onclick=()=>copy('url')}
+$('#search').oninput=filter;$('select').onchange=filter;filter();
+</script></html>
